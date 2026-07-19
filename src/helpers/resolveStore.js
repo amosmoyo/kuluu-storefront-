@@ -1,6 +1,6 @@
 const API = process.env.REACT_APP_API_BASE;
 
-function extractSlug() {
+export function extractSlug() {
   const { hostname, search } = window.location;
 
   // Plain localhost — check ?store= query param as fallback
@@ -20,15 +20,23 @@ export async function resolveStore() {
   if (!slug) return null;
 
   try {
-    // Strip port from full host before sending to API
     const host = window.location.host.replace(/:\d+$/, "");
-    const res = await fetch(`${API}/public/store/resolve?host=${host}`);
-    if (!res.ok) return null;
+    const url = `${API}/public/store/resolve?host=${host}`;
+    console.log("[resolveStore] GET", url);
+    const res = await fetch(url);
+    console.log("[resolveStore] status", res.status);
+    if (!res.ok) {
+      const text = await res.text();
+      console.error("[resolveStore] error body:", text);
+      return null;
+    }
     const json = await res.json();
-    // Handle our status:"000"/"091" envelope
-    if (json.status === "000") return json.data;
+    console.log("[resolveStore] response:", json);
+    // Support both envelope formats: { status:"000" } and { success:true }
+    if (json.status === "000" || json.success === true) return json.data;
     return null;
-  } catch {
+  } catch (err) {
+    console.error("[resolveStore] fetch failed:", err);
     return null;
   }
 }
