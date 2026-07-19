@@ -1,15 +1,20 @@
 import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import clsx from "clsx";
 import MenuCart from "./sub-components/MenuCart";
+import { selectIsLoggedIn, logout } from "../../store/slices/auth-slice";
 
 const IconGroup = ({ iconWhiteClass }) => {
-  // TODO: replace with real auth state when customer auth API is ready
-  const isLoggedIn = false;
+  const dispatch = useDispatch();
+  const isLoggedIn = useSelector(selectIsLoggedIn);
 
   const handleClick = e => {
     e.currentTarget.nextSibling.classList.toggle("active");
+  };
+
+  const closeDropdown = (e) => {
+    e.currentTarget.classList.remove("active");
   };
 
   const triggerMobileMenu = () => {
@@ -44,7 +49,7 @@ const IconGroup = ({ iconWhiteClass }) => {
         <button className="account-setting-active" onClick={e => handleClick(e)}>
           <i className="pe-7s-user-female" />
         </button>
-        <div className="account-dropdown">
+        <div className="account-dropdown" onClick={closeDropdown}>
           <ul>
             {isLoggedIn ? (
               <>
@@ -52,16 +57,21 @@ const IconGroup = ({ iconWhiteClass }) => {
                   <Link to={process.env.PUBLIC_URL + "/my-account"}>My Account</Link>
                 </li>
                 <li>
-                  <Link to={process.env.PUBLIC_URL + "/logout"}>Logout</Link>
+                  <button
+                    onClick={() => dispatch(logout())}
+                    style={{ background: "none", border: "none", padding: 0, cursor: "pointer", font: "inherit" }}
+                  >
+                    Logout
+                  </button>
                 </li>
               </>
             ) : (
               <>
                 <li>
-                  <Link to={process.env.PUBLIC_URL + "/login"}>Login</Link>
+                  <Link to={process.env.PUBLIC_URL + "/login-register?tab=login"}>Login</Link>
                 </li>
                 <li>
-                  <Link to={process.env.PUBLIC_URL + "/register"}>Register</Link>
+                  <Link to={process.env.PUBLIC_URL + "/login-register?tab=register"}>Register</Link>
                 </li>
               </>
             )}
@@ -73,7 +83,7 @@ const IconGroup = ({ iconWhiteClass }) => {
       <div className="same-style header-compare">
         <Link to={process.env.PUBLIC_URL + "/compare"}>
           <i className="pe-7s-shuffle" />
-          <span className="count-style">
+          <span className="count-style" style={{ background: "#e74c3c" }}>
             {compareItems?.length || 0}
           </span>
         </Link>
@@ -83,7 +93,7 @@ const IconGroup = ({ iconWhiteClass }) => {
       <div className="same-style header-wishlist">
         <Link to={process.env.PUBLIC_URL + "/wishlist"}>
           <i className="pe-7s-like" />
-          <span className="count-style">
+          <span className="count-style" style={{ background: "#e74c3c" }}>
             {wishlistItems?.length || 0}
           </span>
         </Link>
@@ -93,7 +103,7 @@ const IconGroup = ({ iconWhiteClass }) => {
       <div className="same-style cart-wrap d-none d-lg-block">
         <button className="icon-cart" onClick={e => handleClick(e)}>
           <i className="pe-7s-shopbag" />
-          <span className="count-style">
+          <span className="count-style" style={{ background: "#e74c3c" }}>
             {cartItems?.length || 0}
           </span>
         </button>
@@ -102,7 +112,7 @@ const IconGroup = ({ iconWhiteClass }) => {
       <div className="same-style cart-wrap d-block d-lg-none">
         <Link className="icon-cart" to={process.env.PUBLIC_URL + "/cart"}>
           <i className="pe-7s-shopbag" />
-          <span className="count-style">
+          <span className="count-style" style={{ background: "#e74c3c" }}>
             {cartItems?.length || 0}
           </span>
         </Link>

@@ -12,6 +12,7 @@ const About             = lazy(() => import("./pages/other/About"));
 const Contact           = lazy(() => import("./pages/other/Contact"));
 const MyAccount         = lazy(() => import("./pages/other/MyAccount"));
 const LoginRegister     = lazy(() => import("./pages/other/LoginRegister"));
+const ForgotPassword    = lazy(() => import("./pages/other/ForgotPassword"));
 const Cart              = lazy(() => import("./pages/other/Cart"));
 const Wishlist          = lazy(() => import("./pages/other/Wishlist"));
 const Compare           = lazy(() => import("./pages/other/Compare"));
@@ -67,6 +68,7 @@ const App = () => {
             <Route path={process.env.PUBLIC_URL + "/contact"}        element={<Contact />} />
             <Route path={process.env.PUBLIC_URL + "/my-account"}     element={<MyAccount />} />
             <Route path={process.env.PUBLIC_URL + "/login-register"} element={<LoginRegister />} />
+            <Route path={process.env.PUBLIC_URL + "/forgot-password"} element={<ForgotPassword />} />
             <Route path={process.env.PUBLIC_URL + "/cart"}           element={<Cart />} />
             <Route path={process.env.PUBLIC_URL + "/wishlist"}       element={<Wishlist />} />
             <Route path={process.env.PUBLIC_URL + "/compare"}        element={<Compare />} />

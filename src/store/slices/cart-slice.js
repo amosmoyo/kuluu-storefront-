@@ -91,7 +91,8 @@ const cartSlice = createSlice({
             }
         },
         deleteAllFromCart(state){
-            state.cartItems = []
+            state.cartItems = [];
+            cogoToast.info("Cart cleared", { position: "bottom-left" });
         }
     },
 });

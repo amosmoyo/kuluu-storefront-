@@ -11,6 +11,8 @@ import {
 } from "redux-persist";
 import storage from "redux-persist/lib/storage";
 import productReducer from './slices/product-slice';
+import authReducer from './slices/auth-slice';
+import addressReducer from './slices/address-slice';
 import currencyReducer from "./slices/currency-slice";
 import cartReducer from "./slices/cart-slice";
 import compareReducer from "./slices/compare-slice";
@@ -20,10 +22,12 @@ const persistConfig = {
     key: "kuluu",
     version: 1,
     storage,
-    blacklist: ["product"]
+    blacklist: ["product", "address"]  // addresses always fetched fresh from server
 }
 
 export const rootReducer = combineReducers({
+    auth: authReducer,
+    address: addressReducer,
     product: productReducer,
     currency: currencyReducer,
     cart: cartReducer,
